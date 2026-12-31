@@ -1,5 +1,20 @@
 [
   {
+    "id": "ravenclassic-1-9-0",
+    "title": "White Ravens Classic 1.9.0 już na serwerze",
+    "excerpt": "Serwer nie rozłącza już zaraz po wejściu. Aktualizacja pobierze się sama, a shadery trzeba włączyć ponownie.",
+    "body": "Serwer **White Ravens Classic** działa na wersji 1.9.0. Launcher pobierze ją sam, gdy następnym razem uruchomisz grę z profilu tej paczki.\n\n## Naprawione\nW wersji 1.8.0 serwer potrafił rozłączyć zaraz po wejściu, z komunikatem „Błąd protokołu sieciowego”. Jeśli Ciebie też to spotkało, spróbuj jeszcze raz.\n\n## Shadery włącz ponownie\nShadery Complementary mają nową wersję, a gra pamięta wybrany shader po nazwie pliku, więc po aktualizacji będzie wyłączony:\n- otwórz **Ustawienia → Ustawienia graficzne → Pakiety Shaderów**\n- kliknij **ComplementaryReimagined** albo **ComplementaryUnbound**, potem **Zastosuj**\n\n## Co zostaje\nTwoje postacie, ekwipunek, rangi, działki i waystone'y są takie, jak były. Launcher nie rusza też Twoich ustawień gry ani mapy.",
+    "url": "https://github.com/whiteravens20/raven-packs/releases/tag/ravenclassic-v1.9.0",
+    "publishedAt": "2026-12-31T15:00:00Z",
+    "translations": {
+      "en": {
+        "title": "White Ravens Classic 1.9.0 is on the server",
+        "excerpt": "The server no longer disconnects you right after you join. The update downloads by itself, and shaders have to be turned on again.",
+        "body": "The **White Ravens Classic** server runs version 1.9.0. The launcher downloads it by itself the next time you start the game from this pack's profile.\n\n## Fixed\nIn version 1.8.0 the server could disconnect you right after you joined, with the message \"Network Protocol Error\". If that happened to you, try again.\n\n## Turn shaders on again\nThe Complementary shaders have a new version, and the game remembers the chosen shader by its file name, so after the update it is off:\n- open **Options → Video Settings → Shader Packs**\n- click **ComplementaryReimagined** or **ComplementaryUnbound**, then **Apply**\n\n## What stays\nYour characters, gear, ranks, claims and waystones are as they were. The launcher does not touch your game settings or your map either."
+      }
+    }
+  },
+  {
     "id": "ravenclassic-server-online",
     "title": "White Ravens Classic jest online",
     "excerpt": "Pierwszy serwer White Ravens przyjmuje graczy. Paczkę instaluje launcher, a adres masz od razu na liście Multiplayer.",
