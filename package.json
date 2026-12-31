@@ -21,6 +21,6 @@
     "check-deps": "node scripts/check-deps.mjs"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=24.6.0"
   }
 }

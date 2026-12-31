@@ -60,7 +60,7 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: 24
 
       # An empty slug means "site only" and is a normal outcome, not a failure —
       # that is every push to main. A slug that names no pack is a failure.

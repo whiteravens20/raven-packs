@@ -95,7 +95,7 @@ git add packs/ravenclassic/           # commit the definition and the lockfile
 ```
 
 No `npm install` needed — the toolchain is dependency-free and runs on stock
-Node 22+.
+Node 24.6+.
 
 Full authoring guide: **[docs/AUTHORING.md](docs/AUTHORING.md)**.
 
