@@ -23,6 +23,11 @@ jobs:
       - name: Validate pack definitions and lockfiles
         run: node scripts/validate.mjs
 
+      # What the launcher relies on in a signed manifest, with keys made for the
+      # test: this job has no access to the real ones.
+      - name: Test manifest signing
+        run: node --test scripts/*.test.mjs
+
       # Also offline — reads the lockfiles, emits manifest + .mrpack in
       # milliseconds. The client zip is skipped; only releases bundle jars.
       - name: Build packs (metadata only)

@@ -23,11 +23,13 @@ name: publish
 #                    every other pack's manifest offline, breaking the launcher
 #                    for players who are not on the pack being released.
 #
-# Required secret:
-#   PACK_SIGNING_KEY   base64 Ed25519 private key from `npm run keygen`.
-#                      The job FAILS without it. A manifest decides which code
-#                      lands on a player's machine; silently publishing one
-#                      unsigned is the failure mode this is written to prevent.
+# Required secrets, both made by scripts/keygen.mjs:
+#   PACK_HYBRID_SIGNING_KEY   Ed25519 and ML-DSA-65, for launchers from 0.11 on.
+#   PACK_SIGNING_KEY          Ed25519, for the launchers before that.
+#
+# The job FAILS without either. A manifest decides which code lands on a
+# player's machine; silently publishing one unsigned is the failure mode this is
+# written to prevent.
 on:
   push:
     branches:
@@ -154,11 +156,14 @@ jobs:
       - name: Sign every manifest
         env:
           PACK_SIGNING_KEY: ${{ secrets.PACK_SIGNING_KEY }}
+          PACK_HYBRID_SIGNING_KEY: ${{ secrets.PACK_HYBRID_SIGNING_KEY }}
         run: |
-          if [ -z "$PACK_SIGNING_KEY" ]; then
-            echo "::error::secrets.PACK_SIGNING_KEY is not set. Refusing to publish unsigned manifests — run 'npm run keygen', then 'gh secret set PACK_SIGNING_KEY < keys/ravenpacks.key'."
-            exit 1
-          fi
+          for name in PACK_SIGNING_KEY PACK_HYBRID_SIGNING_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::secrets.$name is not set. Refusing to publish manifests without both signatures — see README, Signing."
+              exit 1
+            fi
+          done
           for manifest in dist/*/manifest.json; do
             node scripts/sign.mjs "$manifest"
           done

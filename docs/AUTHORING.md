@@ -401,6 +401,12 @@ node scripts/sign.mjs dist/ravenclassic/manifest.json keys/ravenpacks.key
 
 The signature covers the canonical form of the manifest — object keys sorted at
 every level, `signature` itself excluded. That canonicalization is duplicated in
-`scripts/lib/canonical.mjs` here and in `manifest-verify.ts` in raven-forge, and
-the two must stay byte-identical. If you change one, change both, and re-run the
+`scripts/lib/canonical.mjs` here and in `canonical.ts` in raven-forge, and the
+two must stay byte-identical. If you change one, change both, and re-run the
 cross-check in that repo.
+
+White Ravens' packs get a `hybridSignature` as well, with
+`--hybrid keys/ravenpacks.hybrid.key`. It covers the manifest with neither
+signature in it, and is written first, because `signature` covers it. For a pack
+of your own `signature` is enough: the launcher has only White Ravens' hybrid key
+built in, and players cannot add one.
