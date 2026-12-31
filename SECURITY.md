@@ -45,17 +45,21 @@ signed and valid forever (see [Known Gaps](#known-gaps)).
 - **No mod jars, ever.** The repo stores references — a URL, a size and a hash —
   resolved from Modrinth and frozen in `packs/<slug>/pack.lock.json`. There is no
   binary in git history to be swapped.
-- **No keys.** `keys/` is gitignored and the Ed25519 private key exists only on
-  the maintainer's machine and as the `PACK_SIGNING_KEY` repository secret. It is
-  never an argument, never a file in CI, never in a log line.
+- **No keys.** `keys/` is gitignored and the private keys exist only on the
+  maintainer's machine and as the `PACK_SIGNING_KEY` and
+  `PACK_HYBRID_SIGNING_KEY` repository secrets. They are never an argument, never
+  a file in CI, never in a log line.
 
 ### Integrity of a published manifest
 
-- **Every manifest is signed**, in CI, with Ed25519. The publish job **fails**
-  when `PACK_SIGNING_KEY` is absent rather than shipping an unsigned manifest —
-  the one failure mode worth being loud about, because an unsigned manifest still
+- **Every manifest is signed**, in CI. `hybridSignature` is Ed25519 and the
+  post-quantum ML-DSA-65 (FIPS 204) over the same bytes, and Raven Forge from
+  0.11 on refuses a White Ravens pack unless both hold. `signature`, Ed25519 with
+  an older key, is there for the launchers before that. The publish job **fails**
+  when either key is absent rather than shipping an unsigned manifest — the one
+  failure mode worth being loud about, because an unsigned manifest still
   installs mods.
-- The signature covers a canonical JSON form of the entire manifest with keys
+- The signatures cover a canonical JSON form of the entire manifest with keys
   sorted **recursively**. `scripts/lib/canonical.mjs` and the launcher's
   `src/core/updater/canonical.ts` must stay **byte-identical**; a divergence in
   either does not fail loudly, it just makes every signature stop matching.

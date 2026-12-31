@@ -18,9 +18,10 @@
     "validate": "node scripts/validate.mjs",
     "keygen": "node scripts/keygen.mjs",
     "sign": "node scripts/sign.mjs",
-    "check-deps": "node scripts/check-deps.mjs"
+    "check-deps": "node scripts/check-deps.mjs",
+    "test": "node --test scripts/*.test.mjs"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=24.6.0"
   }
 }

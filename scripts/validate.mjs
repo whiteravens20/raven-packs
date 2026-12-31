@@ -144,6 +144,7 @@ function validateSummary(slug, pack) {
 
 async function validatePack(slug) {
   console.log(`\n\x1b[1m${slug}\x1b[0m`);
+  const before = problems.length;
 
   const file = path.join(PACKS_DIR, slug, 'pack.json');
   let pack;
@@ -168,7 +169,8 @@ async function validatePack(slug) {
     fail(slug, 'loader.version is required — pin it so builds are reproducible');
   }
   validateSummary(slug, pack);
-  if (problems.length > 0) return;
+  // Only this pack's own problems stop it; another pack's must not skip it.
+  if (problems.length > before) return;
 
   const entries = [
     ...(pack.mods ?? []).map((e) => ['mod', e]),
@@ -222,6 +224,11 @@ async function validatePack(slug) {
     if (!file.sha512 && !file.sha256) missing.push('sha512/sha256');
     if (file.kind !== 'url' && !file.sha1 && file.source === 'modrinth') missing.push('sha1');
     if (missing.length > 0) fail(slug, `locked file "${file.id}" is missing: ${missing.join(', ')}`);
+  }
+
+  // The server zip runs this jar, so it is pinned like every file above.
+  if (lock.pack.serverLauncher && !lock.pack.serverLauncher.sha1) {
+    fail(slug, `the server launcher is missing a sha1 — run: node scripts/lock.mjs ${slug}`);
   }
 
   // The zips carry real jars, so shipping one is conveying compiled code. For a

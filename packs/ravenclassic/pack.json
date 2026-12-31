@@ -2,7 +2,7 @@
   "$schema": "../../docs/pack.schema.json",
   "slug": "ravenclassic",
   "name": "White Ravens Classic",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "summary": {
     "pl": "Klasyczny Minecraft z kilkoma modami Quality of Life wybranymi przez naszą społeczność.",
     "en": "Classic Minecraft with a handful of quality-of-life mods chosen by our community."
@@ -11,7 +11,7 @@
   "minecraft": "26.2",
   "loader": {
     "type": "fabric",
-    "version": "0.19.3"
+    "version": "0.20.1"
   },
   "recommendedRamMb": 6144,
   "server": {
@@ -25,7 +25,10 @@
       "slug": "fabric-language-kotlin",
       "reason": "Kotlin runtime — Zoomify and Inventory Profiles Next are written in it"
     },
-    { "slug": "yacl", "reason": "Config screens for Zoomify and friends" },
+    {
+      "slug": "yacl",
+      "reason": "Config screens for Zoomify and friends"
+    },
     { "slug": "libipn", "reason": "Required by Inventory Profiles Next" },
     { "slug": "searchables", "reason": "Required by Controlling" },
     { "slug": "cloth-config", "reason": "Config screens" },
@@ -45,16 +48,23 @@
     },
     { "slug": "balm", "reason": "Required by Waystones" },
     { "slug": "shogi", "reason": "Required by Waystones" },
-    { "slug": "fabric-permissions-api", "reason": "Permission checks the server mods delegate to LuckPerms" },
+    { "slug": "fabric-permissions-api", "version": "0.7.0", "reason": "Permission checks the server mods delegate to LuckPerms. Held to 0.7.0: 0.7.1 changed what a listener is called with, and LuckPerms 5.5.85, the last one for 26.2, was built against the older form. The server still starts, but every permission check ends in an AbstractMethodError and the datapack functions do not load. Measured on a copy of the live server, 2026-12-31" },
 
-    { "slug": "sodium", "reason": "Rendering engine rewrite — the single biggest FPS win" },
-    { "slug": "sodium-extra", "reason": "Extra Sodium video options" },
-    { "slug": "reeses-sodium-options", "reason": "Nicer Sodium options screen" },
+    { "slug": "sodium", "version": "mc26.2-0.9.2-fabric", "reason": "Rendering engine rewrite — the single biggest FPS win. Held to 0.9.2: 0.9.4 refuses to start beside Iris 1.11.4, and that is the newest Iris for 26.2. Goes with the next Iris" },
+    {
+      "slug": "sodium-extra",
+      "version": "mc26.2-0.9.5+fabric",
+      "reason": "Extra Sodium video options. Held to 0.9.5, the one made for Sodium 0.9.2"
+    },
+    { "slug": "reeses-sodium-options", "version": "mc26.2-2.2.6+fabric", "reason": "Nicer Sodium options screen. Held to 2.2.6, the one made for Sodium 0.9.2" },
     { "slug": "iris", "reason": "Shader support, Sodium-compatible" },
     { "slug": "lithium", "reason": "General game-logic optimisation — helps the server as much as the client" },
     { "slug": "ferrite-core", "reason": "Cuts memory usage" },
     { "slug": "krypton", "reason": "Network stack optimisation" },
-    { "slug": "entityculling", "reason": "Skips rendering entities behind walls" },
+    {
+      "slug": "entityculling",
+      "reason": "Skips rendering entities behind walls"
+    },
     { "slug": "immediatelyfast", "reason": "Speeds up immediate-mode rendering" },
     { "slug": "dynamic-fps", "reason": "Throttles FPS when the window is unfocused" },
     { "slug": "bobby", "reason": "Keeps far chunks cached beyond the server view distance" },
@@ -67,14 +77,33 @@
       "reason": "Recipe viewer. 26.2 only has a beta build; EMI and REI have none at all",
       "side": "client"
     },
+    {
+      "slug": "mezzconfig",
+      "reason": "Required by JEI (>=0.6.3 <1.0.0) — the config library mezz split out of it. Every 26.2 build is a beta",
+      "side": "client"
+    },
+    {
+      "slug": "mezzconfiggui",
+      "reason": "JEI's settings screen in game. Since JEI keeps its settings in MezzConfig, Configured no longer opens them, and the button says to install this. Every 26.2 build is a beta",
+      "side": "client"
+    },
     { "slug": "jade", "reason": "What am I looking at — block and mob tooltips", "side": "client" },
     { "slug": "appleskin", "reason": "Shows saturation and what food actually does" },
     { "slug": "mouse-tweaks", "reason": "Drag-to-move stacks in every inventory", "side": "client" },
     { "slug": "inventory-profiles-next", "reason": "Inventory sorting", "side": "client" },
     { "slug": "controlling", "reason": "Searchable, conflict-aware key bindings", "side": "client" },
-    { "slug": "zoomify", "reason": "Zoom key — the one thing OptiFine users miss first", "side": "client" },
+    {
+      "slug": "zoomify",
+      "ignoreDependencies": ["kotlin-lang-forge"],
+      "reason": "Zoom key — the one thing OptiFine users miss first. One release serves Fabric and NeoForge, so Modrinth lists NeoForge's Kotlin library as required; on Fabric that job is Fabric Language Kotlin's, which this pack carries",
+      "side": "client"
+    },
     { "slug": "no-chat-reports", "reason": "Keeps chat off Mojang's reporting pipeline" },
-    { "slug": "not-enough-animations", "reason": "Third-person animations for what your hands are doing", "side": "client" },
+    {
+      "slug": "not-enough-animations",
+      "reason": "Third-person animations for what your hands are doing",
+      "side": "client"
+    },
     { "slug": "lambdynamiclights", "reason": "Held torches light the world", "side": "client" },
     { "slug": "continuity", "reason": "Connected textures" },
     { "slug": "betterf3", "reason": "Readable debug screen", "side": "client" },
@@ -97,7 +126,8 @@
     { "slug": "luckperms", "reason": "Permissions and the rank ladder that sets claim and forceload limits", "side": "server" },
     {
       "slug": "vanilla-permissions",
-      "reason": "Puts the vanilla commands behind LuckPerms nodes, so staff need no operator status",
+      "version": "0.3.6+26.1.2",
+      "reason": "Puts the vanilla commands behind LuckPerms nodes, so staff need no operator status. Held to 0.3.6: 0.4.0 removed the selector weights, and those are what keeps a Moderator from banning an Administrator. It would go without an error",
       "side": "server"
     },
     {
@@ -117,7 +147,8 @@
     },
     {
       "slug": "staffsee-moderation",
-      "reason": "Mute, warn and freeze — vanilla offers only kick and ban",
+      "version": "26.2",
+      "reason": "Mute, warn and freeze — vanilla offers only kick and ban. Held to 26.2: from 1.1.0 its /kick, and from 1.2.0 its /ban, /tempban and /unban, take the place of the vanilla commands docs/staff.txt is built on, and whether a Moderator still cannot ban an Administrator through them is untested. Moving is its own decision, with a test on the stand",
       "side": "server"
     },
     {
@@ -145,7 +176,11 @@
       "reason": "Tab list — header, footer and per-player line, driven by the same LuckPerms ranks as chat",
       "side": "server"
     },
-    { "slug": "vanish", "reason": "Staff can look without being seen", "side": "server" },
+    {
+      "slug": "vanish",
+      "reason": "Staff can look without being seen",
+      "side": "server"
+    },
     { "slug": "collective", "reason": "Required by Starter Kit", "side": "server" },
     {
       "slug": "starter-kit",

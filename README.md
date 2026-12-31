@@ -8,7 +8,7 @@ launcher, with no launcher at all, or on a server.
 
 | Output | For | Contains |
 |---|---|---|
-| `manifest.json` | Raven Forge | Mod list with direct URLs + SHA-512, optionally Ed25519-signed |
+| `manifest.json` | Raven Forge | Mod list with direct URLs + SHA-512, optionally signed |
 | `<pack>-<version>.mrpack` | Prism, ATLauncher, MultiMC, Modrinth App | Download references (small, ~5 KB) |
 | `<pack>-<version>.zip` | Manual install, no launcher | Client jars plus configs |
 | `<pack>-<version>-server.zip` | Server operators | Server jars, `server.properties`, Fabric launcher, start scripts |
@@ -95,7 +95,7 @@ git add packs/ravenclassic/           # commit the definition and the lockfile
 ```
 
 No `npm install` needed — the toolchain is dependency-free and runs on stock
-Node 22+.
+Node 24.6+.
 
 Full authoring guide: **[docs/AUTHORING.md](docs/AUTHORING.md)**.
 
@@ -181,7 +181,7 @@ a commit `main` has not seen produces a Release nobody can install through the
 launcher, which reads the manifest from Pages and never from a release asset.
 
 Either way CI validates, builds and **signs every manifest** — the job fails
-without `PACK_SIGNING_KEY` rather than publishing an unsigned one. The `main`
+without either signing key rather than publishing an unsigned one. The `main`
 path deploys `dist/` to GitHub Pages, which is what gives each pack its stable
 manifest URL; the tag path adds the `.mrpack`, the client zip, the server zip
 and the server's resource pack as release assets, for the tagged pack only.
@@ -257,6 +257,13 @@ gh secret set PACK_SIGNING_KEY < keys/ravenpacks.key
 Publish `keys/ravenpacks.pub` so players can add it under
 **Settings → Trusted Keys**.
 
+White Ravens' own packs carry a second field, `hybridSignature`: Ed25519 and the
+post-quantum ML-DSA-65 over the same bytes. Its public keys are built into the
+launcher, which from 0.11 on installs a White Ravens pack only when both hold.
+`signature` stays for the launchers before that. The key is made with
+`node scripts/keygen.mjs ravenpacks --hybrid` and kept as the
+`PACK_HYBRID_SIGNING_KEY` secret.
+
 ---
 
 ## Contributing
@@ -282,6 +289,11 @@ references to their files, never their code.
 
 - Every push validates each pack definition against its lockfile and builds
   every pack ([validate.yml](.github/workflows/validate.yml)).
+- CodeQL reads the scripts and the workflows, Trivy looks for secrets and
+  misconfiguration, and each action is held to the commit of the version it
+  names and looked up in the advisory database, on every push and every week
+  ([codeql.yml](.github/workflows/codeql.yml),
+  [security.yml](.github/workflows/security.yml)).
 - Commits are signed.
 
 **What the maintainer decided and read**

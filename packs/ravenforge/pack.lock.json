@@ -15,10 +15,11 @@
       "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.248/neoforge-21.1.248-installer.jar",
       "fileName": "neoforge-21.1.248-installer.jar",
       "argsFile": "libraries/net/neoforged/neoforge/21.1.248/unix_args.txt",
-      "argsFileWindows": "libraries/net/neoforged/neoforge/21.1.248/win_args.txt"
+      "argsFileWindows": "libraries/net/neoforged/neoforge/21.1.248/win_args.txt",
+      "sha1": "e818014b2ef9cdaa76dc9fedddaf17f46ade8fce"
     }
   },
-  "generatedAt": "2026-09-18T20:36:28.316Z",
+  "generatedAt": "2026-12-28T17:25:04.707Z",
   "files": [
     {
       "requestKey": "{\"slug\":\"architectury-api\",\"url\":null,\"version\":null,\"allowPrerelease\":false,\"side\":null}",
@@ -199,26 +200,26 @@
       "versionType": "release"
     },
     {
-      "requestKey": "{\"slug\":\"supermartijn642s-config-lib\",\"url\":null,\"version\":null,\"allowPrerelease\":false,\"side\":null}",
+      "requestKey": "{\"slug\":\"papyrus-config-lib\",\"url\":null,\"version\":null,\"allowPrerelease\":false,\"side\":null}",
       "kind": "mod",
       "side": "both",
       "clientSide": "optional",
       "serverSide": "optional",
-      "id": "supermartijn642s-config-lib",
-      "name": "SuperMartijn642's Config Lib",
+      "id": "papyrus-config-lib",
+      "name": "Papyrus Config Library",
       "source": "modrinth",
       "projectId": "LN9BxssP",
       "versionId": "qKL9jM75",
       "version": "1.1.8-neoforge-mc1.21",
+      "versionType": "release",
       "fileName": "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
       "url": "https://cdn.modrinth.com/data/LN9BxssP/versions/qKL9jM75/supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
       "size": 207514,
       "sha1": "07452242e389975e8a88b97066f4bae6a4ebe574",
       "sha512": "768d8ca178c5e653986f5131b7aeb7fa57ce7d32c16ed399ced01b273565a2b640130c55c7092747efeff40dbb0348876b18b415f59b0d16dd2c7f32f1798ce2",
       "license": "LicenseRef-All-Rights-Reserved",
-      "requiredDependencies": [],
-      "sourceUrl": "https://github.com/SuperMartijn642/SuperMartijn642sConfigLib",
-      "versionType": "release"
+      "sourceUrl": "https://github.com/SuperMartijn642/PapyrusConfigLibrary",
+      "requiredDependencies": []
     },
     {
       "requestKey": "{\"slug\":\"scalable-cats-force\",\"url\":null,\"version\":null,\"allowPrerelease\":false,\"side\":null}",

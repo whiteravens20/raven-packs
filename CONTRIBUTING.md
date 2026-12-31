@@ -5,7 +5,7 @@ Short version: **this repository does not accept pull requests.**
 That is not a slight on your patch. A manifest published from here tells
 [Raven Forge](https://github.com/whiteravens20/raven-forge) which jars to
 download and run on a player's machine, and the launcher trusts it because it
-carries an Ed25519 signature made by a key only the maintainer holds. Merging a
+carries signatures made by keys only the maintainer holds. Merging a
 change to a pack definition is therefore an act of code distribution, not a
 documentation edit, and it is kept to a single reviewed hand on purpose.
 
@@ -60,8 +60,9 @@ remembered:
   lockfile together**. `validate.mjs` fails a `pack.json` edited without
   re-locking, which is the whole point of committing the lockfile.
 - Commits are Conventional Commits, one topic each, **subject line only**.
-- Never commit a mod jar, and never commit `keys/` — the private signing key is
-  a repository secret (`PACK_SIGNING_KEY`) and nothing else.
+- Never commit a mod jar, and never commit `keys/` — the private signing keys are
+  repository secrets (`PACK_SIGNING_KEY`, `PACK_HYBRID_SIGNING_KEY`) and nothing
+  else.
 - `scripts/lib/canonical.mjs` is half of a cross-repo contract with Raven
   Forge's `src/core/updater/canonical.ts`. The two must produce **byte-identical**
   output; change one and you have silently invalidated every signature.
