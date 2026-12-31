@@ -11,7 +11,7 @@
   "minecraft": "26.2",
   "loader": {
     "type": "fabric",
-    "version": "0.19.3"
+    "version": "0.20.1"
   },
   "recommendedRamMb": 6144,
   "server": {
@@ -23,13 +23,11 @@
     { "slug": "fabric-api", "reason": "Required by most of the list" },
     {
       "slug": "fabric-language-kotlin",
-      "version": "1.13.14+kotlin.2.4.20",
-      "reason": "Kotlin runtime — Zoomify and Inventory Profiles Next are written in it. Held to 1.13.14: 1.14 and later need Fabric Loader 0.19.5, and this pack is on 0.19.3. Moving the loader is its own decision"
+      "reason": "Kotlin runtime — Zoomify and Inventory Profiles Next are written in it"
     },
     {
       "slug": "yacl",
-      "version": "3.9.6+26.2-fabric",
-      "reason": "Config screens for Zoomify and friends. Held to 3.9.6: with 3.9.7 the game crashes at start on Fabric Loader 0.19.3. Its mixin into ContainerEventHandler fails inside the loader's MixinExtras 0.5.4 (ClassCastException in FactoryRedirectWrapperMixinTransformer), which its metadata does not show. Measured in a real client, 2026-11-12"
+      "reason": "Config screens for Zoomify and friends"
     },
     { "slug": "libipn", "reason": "Required by Inventory Profiles Next" },
     { "slug": "searchables", "reason": "Required by Controlling" },
@@ -50,23 +48,22 @@
     },
     { "slug": "balm", "reason": "Required by Waystones" },
     { "slug": "shogi", "reason": "Required by Waystones" },
-    { "slug": "fabric-permissions-api", "reason": "Permission checks the server mods delegate to LuckPerms" },
+    { "slug": "fabric-permissions-api", "version": "0.7.0", "reason": "Permission checks the server mods delegate to LuckPerms. Held to 0.7.0: 0.7.1 changed what a listener is called with, and LuckPerms 5.5.85, the last one for 26.2, was built against the older form. The server still starts, but every permission check ends in an AbstractMethodError and the datapack functions do not load. Measured on a copy of the live server, 2026-12-31" },
 
-    { "slug": "sodium", "reason": "Rendering engine rewrite — the single biggest FPS win" },
+    { "slug": "sodium", "version": "mc26.2-0.9.2-fabric", "reason": "Rendering engine rewrite — the single biggest FPS win. Held to 0.9.2: 0.9.4 refuses to start beside Iris 1.11.4, and that is the newest Iris for 26.2. Goes with the next Iris" },
     {
       "slug": "sodium-extra",
-      "version": "mc26.2-0.9.4+fabric",
-      "reason": "Extra Sodium video options. Held to 0.9.4: 0.9.5 needs Fabric Loader 0.20.1, and this pack is on 0.19.3"
+      "version": "mc26.2-0.9.5+fabric",
+      "reason": "Extra Sodium video options. Held to 0.9.5, the one made for Sodium 0.9.2"
     },
-    { "slug": "reeses-sodium-options", "reason": "Nicer Sodium options screen" },
+    { "slug": "reeses-sodium-options", "version": "mc26.2-2.2.6+fabric", "reason": "Nicer Sodium options screen. Held to 2.2.6, the one made for Sodium 0.9.2" },
     { "slug": "iris", "reason": "Shader support, Sodium-compatible" },
     { "slug": "lithium", "reason": "General game-logic optimisation — helps the server as much as the client" },
     { "slug": "ferrite-core", "reason": "Cuts memory usage" },
     { "slug": "krypton", "reason": "Network stack optimisation" },
     {
       "slug": "entityculling",
-      "version": "1.11.3",
-      "reason": "Skips rendering entities behind walls. Held to 1.11.3 until 2026-11-19: 1.12.0 came out on 2026-11-12, and a new version waits seven days"
+      "reason": "Skips rendering entities behind walls"
     },
     { "slug": "immediatelyfast", "reason": "Speeds up immediate-mode rendering" },
     { "slug": "dynamic-fps", "reason": "Throttles FPS when the window is unfocused" },
@@ -82,8 +79,7 @@
     },
     {
       "slug": "mezzconfig",
-      "version": "0.6.11",
-      "reason": "Required by JEI (>=0.6.3 <1.0.0) — the config library mezz split out of it. Every 26.2 build is a beta. Held to 0.6.11 until 2026-11-16: 0.7.1 came out on 2026-11-09, and a new version waits seven days",
+      "reason": "Required by JEI (>=0.6.3 <1.0.0) — the config library mezz split out of it. Every 26.2 build is a beta",
       "side": "client"
     },
     {
@@ -105,8 +101,7 @@
     { "slug": "no-chat-reports", "reason": "Keeps chat off Mojang's reporting pipeline" },
     {
       "slug": "not-enough-animations",
-      "version": "1.12.4",
-      "reason": "Third-person animations for what your hands are doing. Held to 1.12.4: with 1.12.7 the game crashes at start on Fabric Loader 0.19.3. Its mixin into Player fails inside the loader's MixinExtras 0.5.4 (ClassCastException in FactoryRedirectWrapperMixinTransformer), which its metadata does not show. Measured in a real client, 2026-11-12",
+      "reason": "Third-person animations for what your hands are doing",
       "side": "client"
     },
     { "slug": "lambdynamiclights", "reason": "Held torches light the world", "side": "client" },
@@ -131,7 +126,8 @@
     { "slug": "luckperms", "reason": "Permissions and the rank ladder that sets claim and forceload limits", "side": "server" },
     {
       "slug": "vanilla-permissions",
-      "reason": "Puts the vanilla commands behind LuckPerms nodes, so staff need no operator status",
+      "version": "0.3.6+26.1.2",
+      "reason": "Puts the vanilla commands behind LuckPerms nodes, so staff need no operator status. Held to 0.3.6: 0.4.0 removed the selector weights, and those are what keeps a Moderator from banning an Administrator. It would go without an error",
       "side": "server"
     },
     {
@@ -166,8 +162,7 @@
     { "slug": "ledger", "reason": "Logs every block change and rolls grief back", "side": "server" },
     {
       "slug": "meowanti-xray",
-      "version": "1.5.0+mc26.2.fabric",
-      "reason": "Paper-style ore obfuscation — the server sends fake block data underground, so an x-ray client sees noise instead of veins. Held to 1.5.0: 1.6.0 needs Fabric Loader 0.19.4 and 1.7.0 needs 0.19.5, and this pack is on 0.19.3. 1.6.0 also starts sending anonymous bStats metrics unless they are turned off",
+      "reason": "Paper-style ore obfuscation — the server sends fake block data underground, so an x-ray client sees noise instead of veins",
       "side": "server"
     },
     { "slug": "easyauth", "reason": "Password login. Without it an offline-mode server lets anyone take any name", "side": "server" },
@@ -183,8 +178,7 @@
     },
     {
       "slug": "vanish",
-      "version": "1.6.15+26.2",
-      "reason": "Staff can look without being seen. Held to 1.6.15: with 1.6.16 the server does not start on Fabric Loader 0.19.3. Its mixin into Player fails inside the loader's MixinExtras 0.5.4 (ClassCastException in FactoryRedirectWrapperMixinTransformer), although the jar asks only for loader 0.18.4, so check-deps cannot see it. Measured on a server stand, 2026-11-12; 1.6.16 itself only fixes a boss bar",
+      "reason": "Staff can look without being seen",
       "side": "server"
     },
     { "slug": "collective", "reason": "Required by Starter Kit", "side": "server" },
